@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airdrop Radar — AI-Powered Airdrop Discovery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📡</span>
+                    <h1>Airdrop <span class="accent">Radar</span></h1>
+                </div>
+                <p class="tagline">AI-powered airdrop discovery &amp; qualification — Multi-agent system by Xiaomi MiMo</p>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Wallet Input Section -->
+            <section class="wallet-section">
+                <div class="input-group">
+                    <label for="wallet-input">Wallet Address</label>
+                    <div class="input-row">
+                        <input type="text" id="wallet-input" placeholder="0x... or Solana address" autocomplete="off">
+                        <button id="btn-discover" class="btn btn-primary" onclick="discoverAirdrops()">
+                            <span class="btn-icon">🔍</span> Scan
+                        </button>
+                        <button id="btn-plan" class="btn btn-secondary" onclick="planTasks()">
+                            <span class="btn-icon">📋</span> Plan
+                        </button>
+                        <button id="btn-check" class="btn btn-secondary" onclick="checkEligibility()">
+                            <span class="btn-icon">✅</span> Check
+                        </button>
+                        <button id="btn-estimate" class="btn btn-accent" onclick="estimateRewards()">
+                            <span class="btn-icon">💰</span> Estimate
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agent Status Cards -->
+            <section class="agents-section">
+                <h2>🤖 Agent System</h2>
+                <div class="agents-grid" id="agents-grid">
+                    <div class="agent-card" id="agent-opportunity_scanner">
+                        <div class="agent-header">
+                            <span class="agent-icon">🔭</span>
+                            <span class="agent-name">Opportunity Scanner</span>
+                        </div>
+                        <div class="agent-state idle">idle</div>
+                        <p class="agent-desc">Scans Web3 ecosystems for airdrop opportunities</p>
+                    </div>
+                    <div class="agent-card" id="agent-task_planner">
+                        <div class="agent-header">
+                            <span class="agent-icon">📋</span>
+                            <span class="agent-name">Task Planner</span>
+                        </div>
+                        <div class="agent-state idle">idle</div>
+                        <p class="agent-desc">Creates prioritized action plans for qualification</p>
+                    </div>
+                    <div class="agent-card" id="agent-eligibility_checker">
+                        <div class="agent-header">
+                            <span class="agent-icon">✅</span>
+                            <span class="agent-name">Eligibility Checker</span>
+                        </div>
+                        <div class="agent-state idle">idle</div>
+                        <p class="agent-desc">Analyzes wallet eligibility against criteria</p>
+                    </div>
+                    <div class="agent-card" id="agent-reward_estimator">
+                        <div class="agent-header">
+                            <span class="agent-icon">💰</span>
+                            <span class="agent-name">Reward Estimator</span>
+                        </div>
+                        <div class="agent-state idle">idle</div>
+                        <p class="agent-desc">Estimates potential token rewards and USD values</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Airdrop Opportunities -->
+            <section class="opportunities-section" id="opportunities-section" style="display:none;">
+                <h2>🎯 Airdrop Opportunities</h2>
+                <div class="stats-bar" id="stats-bar"></div>
+                <div class="opportunities-list" id="opportunities-list"></div>
+            </section>
+
+            <!-- Task Planner View -->
+            <section class="tasks-section" id="tasks-section" style="display:none;">
+                <h2>📋 Task Plan</h2>
+                <div class="task-stats" id="task-stats"></div>
+                <div class="tasks-list" id="tasks-list"></div>
+            </section>
+
+            <!-- Eligibility Results -->
+            <section class="eligibility-section" id="eligibility-section" style="display:none;">
+                <h2>✅ Eligibility Results</h2>
+                <div class="eligibility-list" id="eligibility-list"></div>
+            </section>
+
+            <!-- Reward Estimates -->
+            <section class="rewards-section" id="rewards-section" style="display:none;">
+                <h2>💰 Reward Estimates</h2>
+                <div class="rewards-summary" id="rewards-summary"></div>
+                <div class="rewards-list" id="rewards-list"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Airdrop Radar v1.0 — Powered by <strong>Xiaomi MiMo</strong> Multi-Agent System</p>
+            <p class="footer-sub">AI-driven Web3 airdrop discovery • Not financial advice</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" style="display:none;">
+        <div class="spinner"></div>
+        <p id="loading-text">Scanning...</p>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
